@@ -1,0 +1,22 @@
+
+BRUTE-FORCE-DETECTION:
+
+1. Basic brute-force detection
+----------------------------------------------
+index=main EventCode=4625
+| stats count as failed_attempts by Account_Name, Source_Network_Address
+| where failed_attempts >= 5
+| sort - failed_attempts
+
+
+2. Assign severity based on failed attempts
+--------------------------------------------
+index=main EventCode=4625
+| stats count as failed_attempts by Account_Name, Source_Network_Address
+| eval severity=case(
+    failed_attempts >= 20,"Critical",
+    failed_attempts >= 10,"High",
+    failed_attempts >= 5,"Medium",
+    true(),"Low"
+)
+| sort - failed_attempts

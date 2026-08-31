@@ -1,0 +1,57 @@
+
+Project: Windows Brute-Force Detection & SOC Monitoring
+
+BASIC SEARCHES:
+
+1. Search all logs from the main index
+--------------------------------------
+index=main
+
+
+2. Search Windows failed login events
+-------------------------------------
+index=main EventCode=4625
+
+EventCode 4625 = Failed login attempt.
+
+
+3. Search successful login events
+---------------------------------
+index=main EventCode=4624
+
+EventCode 4624 = Successful login.
+
+
+4. Count failed login attempts
+------------------------------
+index=main EventCode=4625
+| stats count
+
+
+5. Count failed attempts by username
+------------------------------------
+index=main EventCode=4625
+| stats count by Account_Name
+
+
+6. Count failed attempts by source IP
+-------------------------------------
+index=main EventCode=4625
+| stats count by Source_Network_Address
+
+7. Count failed attempts by Account + Source IP
+----------------------
+index=main EventCode=4625
+| stats count by Account_Name, Source_Network_Address
+| sort - count
+
+
+
+
+
+
+
+
+
+
+

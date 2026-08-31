@@ -1,0 +1,20 @@
+
+RISK-SCORING:
+
+Assign Risk Score and Severity Based on Failed Login Attempts
+-------------------------------------------------------------
+index=main EventCode=4625
+| stats count as failed_attempts by Account_Name, Source_Network_Address
+| eval risk_score=case(
+    failed_attempts >= 20,90,
+    failed_attempts >= 10,70,
+    failed_attempts >= 5,40,
+    true(),10
+)
+| eval severity=case(
+    risk_score >= 90,"Critical",
+    risk_score >= 70,"High",
+    risk_score >= 40,"Medium",
+    true(),"Low"
+)
+| sort - risk_score

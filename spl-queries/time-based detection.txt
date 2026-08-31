@@ -1,0 +1,19 @@
+
+TIME-BASED DETECTION:
+
+1. Monitor Failed Login Attempts Over 5-Minute Intervals
+-------------------------------------------------------
+index=main EventCode=4625
+| timechart span=5m count
+
+
+2. Monitor Failed Login Attempts by Account in 5-Minute Intervals
+----------------------------------------------------------------
+index=main EventCode=4625
+| timechart span=5m count by Account_Name
+
+
+3. Monitor Failed Login Attempts by Source IP in 5-Minute Intervals
+-------------------------------------------------------------------
+index=main EventCode=4625
+| timechart span=5m count by Source_Network_Address
